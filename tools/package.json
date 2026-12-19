@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@fontsource/bangers": "^5.3.1",
+    "@fontsource/noto-sans-sc": "^5.3.2"
+  }
+}

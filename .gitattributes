@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png binary
+*.woff2 binary
+*.mp4 binary
+index.html -diff linguist-generated=true
+fonts/PopCN.css -diff linguist-generated=true

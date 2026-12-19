@@ -1,0 +1,14 @@
+**/node_modules/
+tests/runs/
+tests/*.pcm
+tests/*.mp4
+# Keep the published samples, not the browser test captures.
+preview/*
+!preview/stage1.png
+!preview/midshot.png
+!preview/hero-win.png
+!preview/levels-final.png
+!preview/海报样张.png
+!preview/POP-OUT.mp4
+.DS_Store
+Thumbs.db

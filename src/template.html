@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#111015">
+<title>出格！POP OUT! · BOBO 弹射漫画</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect fill='%23ffea2c' width='96' height='96' rx='21'/%3E%3Cpath d='M8 8 34 23H60L88 8V65Q80 95 48 90T8 65Z'/%3E%3Cg fill='red'%3E%3Cpath d='m26 27 6 13 16 2-12 11 3 16-13-9-14 9 4-16L4 42l16-2Zm43 0 6 13 16 2-12 11 3 16-13-9-14 9 4-16-12-11 16-2Z'/%3E%3C/g%3E%3C/svg%3E">
+<style>/* STYLE */</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="i-pause" viewBox="0 0 32 32"><path d="M5 4h8v24H5zm14 0h8v24h-8z" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-sound" viewBox="0 0 32 32"><path d="M3 11h6l8-7v24l-8-7H3Z" fill="currentColor" stroke-width="1.8"/><path d="M21 10q6 6 0 12m4-17q10 11 0 22"/></symbol>
+ <symbol id="i-muted" viewBox="0 0 32 32"><path d="M3 11h6l8-7v24l-8-7H3Z" fill="currentColor" stroke-width="1.8"/><path d="m22 12 8 8m0-8-8 8"/></symbol>
+ <symbol id="i-full" viewBox="0 0 32 32"><path d="M4 11V4h7m10 0h7v7m0 10v7h-7m-10 0H4v-7"/></symbol>
+ <symbol id="i-exit" viewBox="0 0 32 32"><path d="M4 11h7V4m10 0v7h7m0 10h-7v7m-10 0v-7H4"/></symbol>
+ <symbol id="i-book" viewBox="0 0 32 32"><path d="M3 6Q10 4 16 8q6-4 13-2v19q-7-2-13 2-6-4-13-2ZM16 9v17"/></symbol>
+ <symbol id="i-play" viewBox="0 0 32 32"><path d="m7 4 20 12L7 28Z" fill="currentColor"/></symbol>
+ <symbol id="i-retry" viewBox="0 0 32 32"><path d="M7 9A12 12 0 1 1 4 21" stroke-width="4.3"/><path d="M4 3v10h10Z" fill="currentColor" stroke-width="2"/></symbol>
+ <symbol id="i-save" viewBox="0 0 32 32"><path d="M16 3v17m-7-7 7 7 7-7M4 21v6h24v-6"/></symbol>
+ <symbol id="i-close" viewBox="0 0 32 32"><path d="m6 6 20 20m0-20L6 26" stroke-width="5"/></symbol>
+ <symbol id="i-next" viewBox="0 0 32 32"><path d="M3 16h25M17 5l11 11-11 11" stroke-width="4"/></symbol>
+ <symbol id="i-grid" viewBox="0 0 32 32"><path d="M3 3h11v11H3zm15 0h11v11H18zM3 18h11v11H3zm15 0h11v11H18z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="i-help" viewBox="0 0 32 32"><path d="M8 11c1-12 20-10 16 1-2 5-8 4-8 8" stroke-width="5"/><circle cx="16" cy="27" r="3" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="i-star" viewBox="0 0 40 40"><path d="m20 1 5.8 12.3 13 1.6-9.5 9 2.5 13.6L20 30.6 8 37.5l2.6-13.6L1 14.8l13.1-1.6Z" stroke="#100e13" fill="currentColor" stroke-width="3"/></symbol>
+</svg>
+<main id="book" aria-label="出格！POP OUT! 弹射游戏">
+  <canvas id="page" width="1600" height="900" aria-label="拖动黑猫 BOBO，向后拉，松手发射。也可以用方向键瞄准，空格键发射。" tabindex="0"></canvas>
+  <div id="hud">
+    <button id="chapter" data-act="levels" title="选择关卡" aria-label="选择关卡">
+      <span class="issue" id="number">01</span><span id="name">泡泡危机</span>
+      <svg class="icon"><use href="#i-grid"/></svg>
+    </button>
+    <div id="score" aria-label="分数"><em>SCORE</em><strong id="pts">00000</strong></div>
+    <div id="controls">
+      <button class="round" data-act="reset" aria-label="重新开始" title="重新开始 (R)"><svg class="icon"><use href="#i-retry"/></svg></button>
+      <button class="round" id="audio" data-act="audio" aria-label="关闭声音" title="声音 (M)"><svg class="icon"><use href="#i-sound"/></svg></button>
+      <button class="round" id="full" data-act="full" aria-label="进入全屏" title="全屏 (F)"><svg class="icon"><use href="#i-full"/></svg></button>
+      <button class="round" data-act="pause" aria-label="暂停" title="暂停菜单 (Esc)"><svg class="icon"><use href="#i-pause"/></svg></button>
+    </div>
+    <div id="lives"><span>剩余弹射</span><div id="tries"></div></div>
+    <button id="help" data-act="help" class="round" title="玩法说明" aria-label="玩法说明"><svg class="icon"><use href="#i-help"/></svg></button>
+  </div>
+  <div id="overlay" hidden role="dialog" aria-modal="true" aria-label="游戏菜单"></div>
+  <div id="toast" role="status"></div>
+</main>
+<div id="loader"><b>POP OUT!</b><i></i></div>
+<script>
+'use strict';
+/* DATA */
+/* SOURCE */
+</script>
+<!-- LICENSES -->
+</body>
+</html>
